@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>صدقة - منصة التبرع الخيرية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Tahoma', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            padding: 2rem 1.5rem;
+            color: #0f172a;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            padding: 2rem 1.8rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e2f;
+            border-right: 6px solid #2b9348;
+            padding-right: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem 0;
+            color: #1e4620;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #eef2f6;
+        }
+
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+            color: #334155;
+        }
+
+        select, input[type="number"], input[type="text"], input[type="date"] {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 1rem;
+            font-size: 1rem;
+            background: #fff;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #2b9348;
+            box-shadow: 0 0 0 3px rgba(43, 147, 72, 0.2);
+        }
+
+        button {
+            background-color: #2b9348;
+            color: white;
+            border: none;
+            padding: 0.65rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        button:hover {
+            background-color: #1f723a;
+            transform: translateY(-1px);
+        }
+
+        button.secondary {
+            background-color: #475569;
+        }
+
+        button.outline {
+            background: white;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+        }
+
+        .currency-symbol {
+            background: #f1f5f9;
+            padding: 0.7rem 0.9rem;
+            border-radius: 1rem;
+            font-weight: 500;
+            border: 1px solid #e2e8f0;
+        }
+
+        .categories-manager {
+            background: #f9fbfd;
+            border-radius: 1.2rem;
+            padding: 0.8rem;
+        }
+
+        .category-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 0.7rem 1rem;
+            margin: 0.5rem 0;
+            border-radius: 1rem;
+            border: 1px solid #e2edf2;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .category-name {
+            font-weight: 500;
+            flex: 2;
+            min-width: 120px;
+        }
+
+        .category-actions {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .category-actions button {
+            padding: 0.35rem 0.8rem;
+            font-size: 0.75rem;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .stats-table th, .stats-table td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.75rem 0.5rem;
+            text-align: right;
+        }
+
+        .total-row {
+            background-color: #f0fdf4;
+            font-weight: 700;
+            border-top: 2px solid #cbd5e1;
+        }
+
+        .transactions-list {
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .transaction-item {
+            background: #fefefe;
+            border-right: 4px solid #2b9348;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .close-modal {
+            background: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .memories-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .memory-card {
+            background: #f9f9fb;
+            padding: 0.9rem;
+            border-radius: 1rem;
+            border: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .footer-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .empty-message {
+            color: #64748b;
+            text-align: center;
+            padding: 1.5rem;
+            font-style: italic;
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 1rem; }
+            .container { padding: 1.2rem; }
+            .flex-row { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🤲🏻 صدقة</h1>
+    <p>{ خُذۡ مِنۡ أَمۡوَ ٰ⁠لِهِمۡ صَدَقَةࣰ تُطَهِّرُهُمۡ وَتُزَكِّیهِم بِهَا وَصَلِّ عَلَیۡهِمۡۖ إِنَّ صَلَوٰتَكَ سَكَنࣱ لَّهُمۡۗ وَٱللَّهُ سَمِیعٌ عَلِیمٌ }<br> [سُورَةُ التَّوۡبَةِ: ١٠٣]</p>
+
+    <div class="card">
+        <div class="flex-row">
+            <div class="form-group">
+                <label>📂 فئة التبرع</label>
+                <select id="categorySelect">
+                    <option value="" disabled selected>-- اختر الفئة --</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>💰 المبلغ</label>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <input type="number" id="amountInput" placeholder="0.00" step="0.01" min="0.01">
+                    <span class="currency-symbol">د.أ</span>
+                </div>
+            </div>
+            <div>
+                <button id="saveBtn" style="margin-top: 1.5rem;">💾 حفظ الصدقة</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="flex-row" style="justify-content: space-between; align-items: center;">
+            <div class="form-group" style="flex: 2;">
+                <label>📅 استعراض العمليات حسب التاريخ</label>
+                <input type="date" id="dateFilter">
+            </div>
+            <div style="margin-top: 1.2rem;">
+                <span style="background:#eef2ff; padding:0.4rem 0.9rem; border-radius:2rem; font-size:0.8rem;">🗓️ اختر يوماً</span>
+            </div>
+        </div>
+        <div id="transactionsByDateContainer">
+            <div class="empty-message">ᕙ(  • ‿ •  )ᕗ</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>⚙️ إدارة فئات التبرع</h2>
+        <div class="flex-row">
+            <div class="form-group" style="flex:3">
+                <input type="text" id="newCategoryInput" placeholder="أدخل اسم فئة جديدة ..." autocomplete="off">
+            </div>
+            <div>
+                <button id="addCategoryBtn">➕ إضافة خيار</button>
+            </div>
+        </div>
+        <div id="categoriesListContainer" class="categories-manager">
+            <div class="empty-message">📭 لا توجد فئات بعد، أضف فئة جديدة.</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>📊 إحصائيات الصدقات</h2>
+        <div id="statsArea">
+            <div class="empty-message">🤍 أضف تبرعات لعرض الإحصائيات</div>
+        </div>
+        <div style="margin-top: 1.2rem; text-align: center;">
+            <button id="memoriesBtn" style="background:#8b5cf6;">💚 ذكريات الخير</button>
+        </div>
+    </div>
+
+    <div class="footer-actions">
+        <button id="exportDataBtn" class="secondary">📁 حفظ البيانات في ملف JSON</button>
+        <label for="importFileInput" style="margin:0;">
+            <button id="importTriggerBtn" class="secondary outline" style="background:#f1f5f9;">📂 رفع البيانات من ملف</button>
+        </label>
+        <input type="file" id="importFileInput" accept=".json" style="display: none;">
+    </div>
+    <hr>
+    <div style="font-size:0.75rem; text-align:center; color:#6c757d;">🍀 كل صدقة تُكتب في ميزان حسناتك</div>
+</div>
+
+<div id="memoriesModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 style="margin:0;">❤️‍🔥 ذكريات الخير (جميع الصدقات)</h3>
+            <button class="close-modal" id="closeModalBtn">&times;</button>
+        </div>
+        <div id="memoriesListContainer"></div>
+    </div>
+</div>
+
+<script>
+    const STORAGE_CATEGORIES = "sadaqah_categories";
+    const STORAGE_TRANSACTIONS = "sadaqah_transactions";
+
+    let categories = [];
+    let transactions = [];
+
+    const categorySelect = document.getElementById("categorySelect");
+    const amountInput = document.getElementById("amountInput");
+    const saveBtn = document.getElementById("saveBtn");
+    const dateFilter = document.getElementById("dateFilter");
+    const transactionsContainer = document.getElementById("transactionsByDateContainer");
+    const newCategoryInput = document.getElementById("newCategoryInput");
+    const addCategoryBtn = document.getElementById("addCategoryBtn");
+    const categoriesListDiv = document.getElementById("categoriesListContainer");
+    const statsArea = document.getElementById("statsArea");
+    const memoriesBtn = document.getElementById("memoriesBtn");
+    const memoriesModal = document.getElementById("memoriesModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const memoriesListContainer = document.getElementById("memoriesListContainer");
+    const exportDataBtn = document.getElementById("exportDataBtn");
+    const importFileInput = document.getElementById("importFileInput");
+    const importTriggerBtn = document.getElementById("importTriggerBtn");
+
+    function persistCategories() { localStorage.setItem(STORAGE_CATEGORIES, JSON.stringify(categories)); }
+    function persistTransactions() { localStorage.setItem(STORAGE_TRANSACTIONS, JSON.stringify(transactions)); }
+    function persistAll() { persistCategories(); persistTransactions(); }
+
+    function loadData() {
+        const storedCats = localStorage.getItem(STORAGE_CATEGORIES);
+        categories = storedCats ? JSON.parse(storedCats) : [];
+        const storedTrans = localStorage.getItem(STORAGE_TRANSACTIONS);
+        transactions = storedTrans ? JSON.parse(storedTrans) : [];
+    }
+
+    function renderDropdown() {
+        categorySelect.innerHTML = '<option value="" disabled selected>-- اختر الفئة --</option>';
+        if (categories.length === 0) {
+            const opt = document.createElement("option");
+            opt.disabled = true;
+            opt.textContent = "❗ لا توجد فئات، أضف فئة أولاً";
+            categorySelect.appendChild(opt);
+        } else {
+            categories.forEach(cat => {
+                const opt = document.createElement("option");
+                opt.value = cat;
+                opt.textContent = cat;
+                categorySelect.appendChild(opt);
+            });
+        }
+    }
+
+    function renderCategoriesManager() {
+        if (!categories.length) {
+            categoriesListDiv.innerHTML = '<div class="empty-message">📭 لا توجد فئات بعد، أضف فئة جديدة من الأعلى.</div>';
+            return;
+        }
+        let html = '';
+        categories.forEach((cat, idx) => {
+            html += `
+                <div class="category-item" data-category-index="${idx}">
+                    <span class="category-name">🔻 ${escapeHtml(cat)}</span>
+                    <div class="category-actions">
+                        <button class="edit-cat-btn" data-name="${escapeHtml(cat)}">✏️ تعديل</button>
+                        <button class="delete-cat-btn" data-name="${escapeHtml(cat)}">🗑️ حذف</button>
+                        ${idx > 0 ? `<button class="move-up-btn" data-index="${idx}">⬆️ أعلى</button>` : ''}
+                        ${idx < categories.length-1 ? `<button class="move-down-btn" data-index="${idx}">⬇️ أسفل</button>` : ''}
+                    </div>
+                </div>
+            `;
+        });
+        categoriesListDiv.innerHTML = html;
+        document.querySelectorAll('.edit-cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const oldName = btn.getAttribute('data-name');
+                const newName = prompt("✏️ تعديل اسم الفئة:", oldName);
+                if (newName && newName.trim() !== "" && newName !== oldName) {
+                    if (categories.includes(newName.trim())) { alert("⚠️ هذا الاسم موجود مسبقاً"); return; }
+                    editCategory(oldName, newName.trim());
+                }
+            });
+        });
+        document.querySelectorAll('.delete-cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const catName = btn.getAttribute('data-name');
+                if (confirm(`⚠️ هل أنت متأكد من حذف فئة "${catName}"؟\nسيتم حذف جميع التبرعات المرتبطة بها نهائياً.`)) {
+                    deleteCategory(catName);
+                }
+            });
+        });
+        document.querySelectorAll('.move-up-btn').forEach(btn => {
+            btn.addEventListener('click', () => moveCategory(parseInt(btn.getAttribute('data-index')), -1));
+        });
+        document.querySelectorAll('.move-down-btn').forEach(btn => {
+            btn.addEventListener('click', () => moveCategory(parseInt(btn.getAttribute('data-index')), 1));
+        });
+    }
+
+    function editCategory(oldName, newName) {
+        const index = categories.indexOf(oldName);
+        if (index === -1) return;
+        categories[index] = newName;
+        transactions = transactions.map(t => t.category === oldName ? { ...t, category: newName } : t);
+        persistAll();
+        refreshAllUI();
+    }
+
+    function deleteCategory(catName) {
+        categories = categories.filter(c => c !== catName);
+        transactions = transactions.filter(t => t.category !== catName);
+        persistAll();
+        refreshAllUI();
+    }
+
+    function moveCategory(index, direction) {
+        const newIndex = index + direction;
+        if (newIndex < 0 || newIndex >= categories.length) return;
+        [categories[index], categories[newIndex]] = [categories[newIndex], categories[index]];
+        persistCategories();
+        refreshAllUI();
+    }
+
+    function addCategory() {
+        let newCat = newCategoryInput.value.trim();
+        if (!newCat) { alert("الرجاء إدخال اسم الفئة."); return; }
+        if (categories.includes(newCat)) { alert("⚠️ هذه الفئة موجودة بالفعل!"); return; }
+        categories.push(newCat);
+        persistCategories();
+        newCategoryInput.value = "";
+        refreshAllUI();
+    }
+
+    function saveTransaction() {
+        if (categories.length === 0) { alert("⚠️ لا توجد فئات متاحة. الرجاء إضافة فئة أولاً."); return; }
+        const selectedCategory = categorySelect.value;
+        if (!selectedCategory) { alert("الرجاء اختيار فئة التبرع."); return; }
+        let amount = parseFloat(amountInput.value);
+        if (isNaN(amount) || amount <= 0) { alert("الرجاء إدخال مبلغ صحيح أكبر من صفر."); return; }
+        amount = Math.round(amount * 100) / 100;
+        const now = new Date();
+        const dateTimeISO = now.toISOString();
+        const dateOnly = dateTimeISO.split('T')[0];
+        transactions.push({
+            id: Date.now() + Math.random() * 10000,
+            category: selectedCategory,
+            amount: amount,
+            dateTime: dateTimeISO,
+            dateOnly: dateOnly
+        });
+        persistTransactions();
+        amountInput.value = "";
+        refreshAllUI();
+        const currentDate = dateFilter.value;
+        if (currentDate) renderTransactionsByDate(currentDate);
+        else {
+            const today = new Date().toISOString().split('T')[0];
+            dateFilter.value = today;
+            renderTransactionsByDate(today);
+        }
+    }
+
+    // دوال التعديل والحذف للعمليات
+    function deleteTransactionById(id) {
+        if (!confirm("هل أنت متأكد من حذف هذه الصدقة؟")) return;
+        const index = transactions.findIndex(t => t.id == id);
+        if (index !== -1) {
+            transactions.splice(index, 1);
+            persistTransactions();
+            refreshAllUI();
+            const currentDate = dateFilter.value;
+            if (currentDate) renderTransactionsByDate(currentDate);
+            else {
+                const today = new Date().toISOString().split('T')[0];
+                dateFilter.value = today;
+                renderTransactionsByDate(today);
+            }
+            alert("✅ تم حذف الصدقة بنجاح");
+        }
+    }
+
+    function editTransactionById(id) {
+        const transaction = transactions.find(t => t.id == id);
+        if (!transaction) return;
+
+        let newAmount = parseFloat(prompt("✏️ أدخل المبلغ الجديد (د.أ):", transaction.amount));
+        if (isNaN(newAmount) || newAmount <= 0) { alert("⚠️ المبلغ غير صحيح، لن يتم التعديل."); return; }
+        newAmount = Math.round(newAmount * 100) / 100;
+
+        if (categories.length === 0) { alert("لا توجد فئات متاحة، الرجاء إضافة فئة أولاً."); return; }
+        const catsListStr = categories.map((cat, idx) => `${idx+1}- ${cat}`).join("\n");
+        let newCategory = prompt(`✏️ اختر الفئة الجديدة من القائمة:\n${catsListStr}\n\nأدخل اسم الفئة بالضبط:`, transaction.category);
+        if (!newCategory || !categories.includes(newCategory.trim())) { alert("⚠️ الفئة غير موجودة، لن يتم التعديل."); return; }
+        newCategory = newCategory.trim();
+
+        transaction.amount = newAmount;
+        transaction.category = newCategory;
+        persistTransactions();
+        refreshAllUI();
+        const currentDate = dateFilter.value;
+        if (currentDate) renderTransactionsByDate(currentDate);
+        else {
+            const today = new Date().toISOString().split('T')[0];
+            dateFilter.value = today;
+            renderTransactionsByDate(today);
+        }
+        alert("✅ تم تعديل الصدقة بنجاح");
+    }
+
+    function renderTransactionsByDate(dateStr) {
+        if (!dateStr) {
+            transactionsContainer.innerHTML = '<div class="empty-message">📆 اختر تاريخاً لعرض الصدقات المسجلة</div>';
+            return;
+        }
+        const filtered = transactions.filter(t => t.dateOnly === dateStr);
+        if (filtered.length === 0) {
+            transactionsContainer.innerHTML = `<div class="empty-message">📭 لا توجد صدقات مسجلة في هذا التاريخ (${dateStr})</div>`;
+            return;
+        }
+        const sorted = [...filtered].sort((a,b) => new Date(b.dateTime) - new Date(a.dateTime));
+        let html = `<div class="transactions-list">`;
+        sorted.forEach(t => {
+            const timeFormatted = new Date(t.dateTime).toLocaleTimeString('ar-SA', { hour:'2-digit', minute:'2-digit' });
+            html += `
+                <div class="transaction-item">
+                    <div style="flex:2; min-width: 120px;"><strong>${escapeHtml(t.category)}</strong></div>
+                    <div>💰 ${t.amount.toFixed(2)} د.أ</div>
+                    <div>🕒 ${timeFormatted}</div>
+                    <div class="category-actions">
+                        <button class="edit-trans-btn" data-id="${t.id}" style="background:#fbbf24; color:#1e293b;">✏️ تعديل</button>
+                        <button class="delete-trans-btn" data-id="${t.id}" style="background:#ef4444;">🗑️ حذف</button>
+                    </div>
+                </div>
+            `;
+        });
+        html += `</div>`;
+        transactionsContainer.innerHTML = html;
+
+        document.querySelectorAll('.edit-trans-btn').forEach(btn => {
+            btn.addEventListener('click', () => editTransactionById(parseFloat(btn.getAttribute('data-id'))));
+        });
+        document.querySelectorAll('.delete-trans-btn').forEach(btn => {
+            btn.addEventListener('click', () => deleteTransactionById(parseFloat(btn.getAttribute('data-id'))));
+        });
+    }
+
+    function renderStats() {
+        if (transactions.length === 0 || categories.length === 0) {
+            statsArea.innerHTML = '<div class="empty-message">📊 لا توجد بيانات إحصائيات حتى الآن</div>';
+            return;
+        }
+        const statsMap = new Map();
+        categories.forEach(cat => statsMap.set(cat, { count: 0, total: 0 }));
+        transactions.forEach(t => {
+            if (statsMap.has(t.category)) {
+                const curr = statsMap.get(t.category);
+                curr.count += 1;
+                curr.total += t.amount;
+                statsMap.set(t.category, curr);
+            } else {
+                if (!statsMap.has(t.category)) statsMap.set(t.category, { count: 0, total: 0 });
+                const curr = statsMap.get(t.category);
+                curr.count += 1;
+                curr.total += t.amount;
+                statsMap.set(t.category, curr);
+            }
+        });
+        let totalCount = 0, totalAmount = 0;
+        let tableRows = '';
+        for (let [cat, data] of statsMap.entries()) {
+            totalCount += data.count;
+            totalAmount += data.total;
+            tableRows += `<tr><td>${escapeHtml(cat)}</td><td>${data.count}</td><td>${data.total.toFixed(2)} د.أ</td></tr>`;
+        }
+        statsArea.innerHTML = `
+            <table class="stats-table">
+                <thead><tr><th>الفئة</th><th>عدد مرات التبرع</th><th>المبلغ الإجمالي</th></tr></thead>
+                <tbody>${tableRows}<tr class="total-row"><td>📌 الإجمالي الكلي</td><td>${totalCount}</td><td>${totalAmount.toFixed(2)} د.أ</td></tr></tbody>
+            </table>
+        `;
+    }
+
+    function showMemories() {
+        if (transactions.length === 0) { alert("لا توجد صدقات مسجلة بعد."); return; }
+        const sortedMemories = [...transactions].sort((a,b) => new Date(b.dateTime) - new Date(a.dateTime));
+        let memoriesHtml = `<div class="memories-list">`;
+        sortedMemories.forEach(m => {
+            const dateStr = new Date(m.dateTime).toLocaleDateString('ar-SA');
+            const timeStr = new Date(m.dateTime).toLocaleTimeString('ar-SA', { hour:'2-digit', minute:'2-digit' });
+            memoriesHtml += `
+                <div class="memory-card">
+                    <div>
+                        <div><strong>${escapeHtml(m.category)}</strong> &nbsp;| 💵 ${m.amount.toFixed(2)} د.أ</div>
+                        <div style="font-size:0.8rem; color:#4b5563;">📅 ${dateStr} - 🕒 ${timeStr}</div>
+                    </div>
+                    <div class="category-actions">
+                        <button class="edit-trans-mem" data-id="${m.id}" style="background:#fbbf24; color:#1e293b;">✏️ تعديل</button>
+                        <button class="delete-trans-mem" data-id="${m.id}" style="background:#ef4444;">🗑️ حذف</button>
+                    </div>
+                </div>
+            `;
+        });
+        memoriesHtml += `</div>`;
+        memoriesListContainer.innerHTML = memoriesHtml;
+        memoriesModal.style.display = "flex";
+
+        document.querySelectorAll('.edit-trans-mem').forEach(btn => {
+            btn.addEventListener('click', () => {
+                editTransactionById(parseFloat(btn.getAttribute('data-id')));
+                memoriesModal.style.display = "none";
+                setTimeout(() => showMemories(), 100);
+            });
+        });
+        document.querySelectorAll('.delete-trans-mem').forEach(btn => {
+            btn.addEventListener('click', () => {
+                deleteTransactionById(parseFloat(btn.getAttribute('data-id')));
+                memoriesModal.style.display = "none";
+                setTimeout(() => showMemories(), 100);
+            });
+        });
+    }
+
+    function exportToJSON() {
+        const exportData = { categories, transactions };
+        const dataStr = JSON.stringify(exportData, null, 2);
+        const blob = new Blob([dataStr], {type: "application/json"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `sadaqah_data_${new Date().toISOString().slice(0,19)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function importFromJSON(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const imported = JSON.parse(e.target.result);
+                if (imported.hasOwnProperty('categories') && Array.isArray(imported.categories) &&
+                    imported.hasOwnProperty('transactions') && Array.isArray(imported.transactions)) {
+                    categories = imported.categories;
+                    transactions = imported.transactions.filter(t => t.category && typeof t.amount === 'number' && t.dateTime);
+                    persistAll();
+                    refreshAllUI();
+                    alert("✅ تم استيراد البيانات بنجاح!");
+                } else {
+                    alert("❌ الملف غير صالح: يجب أن يحتوي على مصفوفات categories و transactions.");
+                }
+            } catch(err) { alert("خطأ في قراءة الملف: تأكد من أنه بصيغة JSON صحيحة."); }
+        };
+        reader.readAsText(file);
+    }
+
+    function refreshAllUI() {
+        renderDropdown();
+        renderCategoriesManager();
+        renderStats();
+        const currentDate = dateFilter.value;
+        if (currentDate) renderTransactionsByDate(currentDate);
+        else {
+            const today = new Date().toISOString().split('T')[0];
+            dateFilter.value = today;
+            renderTransactionsByDate(today);
+        }
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    saveBtn.addEventListener("click", saveTransaction);
+    addCategoryBtn.addEventListener("click", addCategory);
+    memoriesBtn.addEventListener("click", showMemories);
+    closeModalBtn.addEventListener("click", () => { memoriesModal.style.display = "none"; });
+    window.addEventListener("click", (e) => { if (e.target === memoriesModal) memoriesModal.style.display = "none"; });
+    dateFilter.addEventListener("change", (e) => { if (e.target.value) renderTransactionsByDate(e.target.value); else renderTransactionsByDate(""); });
+    exportDataBtn.addEventListener("click", exportToJSON);
+    importTriggerBtn.addEventListener("click", () => { importFileInput.click(); });
+    importFileInput.addEventListener("change", (e) => { if (e.target.files && e.target.files[0]) importFromJSON(e.target.files[0]); importFileInput.value = ""; });
+
+    loadData();
+    refreshAllUI();
+    if (!dateFilter.value) {
+        dateFilter.value = new Date().toISOString().split('T')[0];
+        renderTransactionsByDate(dateFilter.value);
+    }
+</script>
+</body>
+</html>
