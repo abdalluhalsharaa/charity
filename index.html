@@ -527,7 +527,76 @@
         }
     }
 
-    // دوال التعديل والحذف للعمليات
+    // دالة تعديل العملية مع إمكانية تغيير التاريخ والوقت
+    function editTransactionById(id) {
+        const transaction = transactions.find(t => t.id == id);
+        if (!transaction) return;
+
+        // 1. تعديل المبلغ
+        let newAmount = parseFloat(prompt("✏️ أدخل المبلغ الجديد (د.أ):", transaction.amount));
+        if (isNaN(newAmount) || newAmount <= 0) {
+            alert("⚠️ المبلغ غير صحيح، لن يتم التعديل.");
+            return;
+        }
+        newAmount = Math.round(newAmount * 100) / 100;
+
+        // 2. تعديل الفئة
+        if (categories.length === 0) {
+            alert("لا توجد فئات متاحة، الرجاء إضافة فئة أولاً.");
+            return;
+        }
+        const catsListStr = categories.map((cat, idx) => `${idx+1}- ${cat}`).join("\n");
+        let newCategory = prompt(`✏️ اختر الفئة الجديدة من القائمة:\n${catsListStr}\n\nأدخل اسم الفئة بالضبط:`, transaction.category);
+        if (!newCategory || !categories.includes(newCategory.trim())) {
+            alert("⚠️ الفئة غير موجودة، لن يتم التعديل.");
+            return;
+        }
+        newCategory = newCategory.trim();
+
+        // 3. تعديل التاريخ (YYYY-MM-DD)
+        let newDateStr = prompt("📅 أدخل التاريخ الجديد (YYYY-MM-DD):", transaction.dateOnly);
+        if (!newDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(newDateStr)) {
+            alert("⚠️ التاريخ غير صحيح، يجب أن يكون بصيغة YYYY-MM-DD");
+            return;
+        }
+
+        // 4. تعديل الوقت (HH:MM)
+        const oldDateTime = new Date(transaction.dateTime);
+        const oldTimeStr = oldDateTime.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        let newTimeStr = prompt("🕒 أدخل الوقت الجديد (HH:MM):", oldTimeStr);
+        if (!newTimeStr || !/^\d{2}:\d{2}$/.test(newTimeStr)) {
+            alert("⚠️ الوقت غير صحيح، يجب أن يكون بصيغة HH:MM");
+            return;
+        }
+
+        // دمج التاريخ والوقت
+        const newDateTime = new Date(`${newDateStr}T${newTimeStr}:00`);
+        if (isNaN(newDateTime.getTime())) {
+            alert("⚠️ التاريخ والوقت غير صالحين.");
+            return;
+        }
+
+        // تحديث الحقول
+        transaction.amount = newAmount;
+        transaction.category = newCategory;
+        transaction.dateTime = newDateTime.toISOString();
+        transaction.dateOnly = newDateTime.toISOString().split('T')[0];
+
+        persistTransactions();
+        refreshAllUI();
+
+        // إعادة عرض العمليات حسب التاريخ الحالي
+        const currentDate = dateFilter.value;
+        if (currentDate) renderTransactionsByDate(currentDate);
+        else {
+            const today = new Date().toISOString().split('T')[0];
+            dateFilter.value = today;
+            renderTransactionsByDate(today);
+        }
+
+        alert("✅ تم تعديل الصدقة بنجاح (بما في ذلك التاريخ والوقت)");
+    }
+
     function deleteTransactionById(id) {
         if (!confirm("هل أنت متأكد من حذف هذه الصدقة؟")) return;
         const index = transactions.findIndex(t => t.id == id);
@@ -544,34 +613,6 @@
             }
             alert("✅ تم حذف الصدقة بنجاح");
         }
-    }
-
-    function editTransactionById(id) {
-        const transaction = transactions.find(t => t.id == id);
-        if (!transaction) return;
-
-        let newAmount = parseFloat(prompt("✏️ أدخل المبلغ الجديد (د.أ):", transaction.amount));
-        if (isNaN(newAmount) || newAmount <= 0) { alert("⚠️ المبلغ غير صحيح، لن يتم التعديل."); return; }
-        newAmount = Math.round(newAmount * 100) / 100;
-
-        if (categories.length === 0) { alert("لا توجد فئات متاحة، الرجاء إضافة فئة أولاً."); return; }
-        const catsListStr = categories.map((cat, idx) => `${idx+1}- ${cat}`).join("\n");
-        let newCategory = prompt(`✏️ اختر الفئة الجديدة من القائمة:\n${catsListStr}\n\nأدخل اسم الفئة بالضبط:`, transaction.category);
-        if (!newCategory || !categories.includes(newCategory.trim())) { alert("⚠️ الفئة غير موجودة، لن يتم التعديل."); return; }
-        newCategory = newCategory.trim();
-
-        transaction.amount = newAmount;
-        transaction.category = newCategory;
-        persistTransactions();
-        refreshAllUI();
-        const currentDate = dateFilter.value;
-        if (currentDate) renderTransactionsByDate(currentDate);
-        else {
-            const today = new Date().toISOString().split('T')[0];
-            dateFilter.value = today;
-            renderTransactionsByDate(today);
-        }
-        alert("✅ تم تعديل الصدقة بنجاح");
     }
 
     function renderTransactionsByDate(dateStr) {
